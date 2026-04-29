@@ -1,0 +1,37 @@
+{
+  "$schema": "https://claude.ai/schemas/settings.json",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "command": "{{PLUGIN_ROOT}}/hooks/inject-state.sh",
+        "description": "Inject loop state (current iter, anti-patterns, recent attempts) into agent context"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "command": "{{PLUGIN_ROOT}}/hooks/guard-edits.sh",
+        "description": "Block edits to protected files and dangerous bash commands"
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(bash verify.sh)",
+      "Bash(python3 train.py)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(kaggle competitions list:*)",
+      "Bash(kaggle competitions files:*)",
+      "Bash(kaggle competitions download:*)",
+      "Bash(kaggle competitions submissions:*)",
+      "Bash(kaggle competitions leaderboard:*)"
+    ],
+    "deny": [
+      "Bash(kaggle competitions submit:*)",
+      "Bash(rm -rf:*)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)"
+    ]
+  }
+}

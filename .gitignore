@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local secrets — NEVER commit
+.env
+.env.local
+*.kaggle.json
+secrets/
+
+# Test artifacts
+tests/integration/iris_toy/state/
+tests/integration/iris_toy/data/
+tests/integration/iris_toy/.claude/kaggle-loop.enabled
+
+# Loop runtime artifacts (only tracked inside user repos, not the plugin repo)
+state/loop.log
+state/loop.pid
+state/raw/

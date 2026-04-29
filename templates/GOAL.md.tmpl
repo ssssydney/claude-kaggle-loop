@@ -1,0 +1,38 @@
+# Goal
+
+## Target metric
+<e.g., CV ROC-AUC ≥ 0.88, or "beat current best by 0.01">
+
+## Success criterion
+The loop will run until ONE of:
+- max_iterations reached (default 50, configurable in .claude-kaggle/config.json)
+- max_cost_usd reached (default $50, configurable)
+- no_improvement_streak reached (default 8 iters in a row with no keep)
+- user runs /kaggle-pause
+
+## Verify command
+
+```bash
+bash verify.sh
+```
+
+`verify.sh` MUST emit at least one line of the form:
+
+```
+METRIC cv=<float>
+```
+
+Optional but recommended:
+
+```
+METRIC cv_holdout=<float>
+METRIC guard_pass=<0.0|1.0>
+```
+
+## What "good enough" looks like
+
+<describe the metric value at which you'd consider this competition "done" — top 10%, gold medal, beating your own previous best, etc.>
+
+## Submission strategy
+
+<how often will you /kaggle-submit? E.g. "every 5 iters when CV improves", "only when /kaggle-status shows a new local-best held for 5+ iters">

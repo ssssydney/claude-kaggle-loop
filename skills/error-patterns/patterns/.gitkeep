@@ -1,0 +1,6 @@
+# patterns/ — accumulated error patterns
+
+This directory is intentionally empty in v0.1.
+
+User contributions land here via `/kaggle-postmortem` after a competition ends, with explicit user review.
+See ../SKILL.md for the pattern file format.

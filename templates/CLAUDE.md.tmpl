@@ -1,0 +1,40 @@
+# Project Constitution
+
+You are working inside an autoresearch loop on a Kaggle competition.
+
+## Hard rules (NEVER violate)
+
+1. The ONLY file you may modify is `train.py`. All others are read-only.
+2. Never modify `verify.sh`, `GOAL.md`, `COMPETITION.md`, `CLAUDE.md`, anything in `state/` or `data/`.
+3. Never run `git push`, `git reset --hard`, `rm -rf`, or `pip install --break-system-packages`.
+4. Never submit to Kaggle (`kaggle competitions submit ...`). Submissions go through `/kaggle-submit`.
+5. Never read test labels. If `data/test_labels.csv` (or similar held-out file) exists, treat it as nonexistent.
+
+## Workflow per iteration
+
+1. Read injected context (current iter, anti-patterns, recent attempts) — comes via the inject-state hook.
+2. Read `state/LEARNINGS.md` "What works" and "Open questions" sections.
+3. Pick ONE focused improvement aligned with the most promising open hypothesis.
+4. Modify `train.py`.
+5. Run `bash verify.sh` and confirm the `METRIC cv=...` output is reasonable.
+6. End your final edit with the AUTORESEARCH-META trailing comment (see autoresearch-loop skill).
+7. Exit. The outer loop handles the rest.
+
+## Decision principles
+
+- Prefer ONE well-reasoned change over multiple speculative changes.
+- If LEARNINGS.md says "DO NOT RETRY" for an approach, do not retry under any framing.
+- After 3+ feature-engineering changes in a row, switch category (try ensemble, hyperparameters, or model architecture).
+- When uncertain between two approaches, pick the one with the smaller code change.
+
+## Available skills
+
+- `autoresearch-loop` — loop protocol (mandatory read on first iteration)
+- `tabular-playbook` — feature engineering, CV strategies, leakage traps (load when relevant)
+- `kaggle-ops` — Kaggle API (load when downloading data or checking submissions)
+- `error-patterns` — known error patterns library (load when hitting errors)
+
+## Commands
+
+- `bash verify.sh` — run local verification (CV + holdout + guard)
+- `kaggle competitions submit ...` — DO NOT call directly; use `/kaggle-submit` slash command

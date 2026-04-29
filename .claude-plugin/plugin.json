@@ -1,0 +1,37 @@
+{
+  "name": "claude-kaggle-loop",
+  "version": "0.1.0",
+  "description": "Run Claude Code on a Kaggle competition until you wake up to a better leaderboard score. Self-iterating autoresearch loop with git-checkpointed keep/revert, persistent learnings, and competition-grade safety guards.",
+  "author": "ssssydney",
+  "license": "MIT",
+  "homepage": "https://github.com/ssssydney/claude-kaggle-loop",
+  "repository": "https://github.com/ssssydney/claude-kaggle-loop",
+  "keywords": ["kaggle", "autoresearch", "loop", "automation", "ml"],
+  "claude_code": {
+    "min_version": "2.1.111"
+  },
+  "components": {
+    "skills": [
+      "skills/kaggle-autoloop",
+      "skills/autoresearch-loop",
+      "skills/kaggle-ops",
+      "skills/tabular-playbook",
+      "skills/error-patterns"
+    ],
+    "commands": [
+      "commands/kaggle-init.md",
+      "commands/kaggle-start.md",
+      "commands/kaggle-pause.md",
+      "commands/kaggle-resume.md",
+      "commands/kaggle-status.md",
+      "commands/kaggle-submit.md",
+      "commands/kaggle-postmortem.md",
+      "commands/kaggle-autoloop.md"
+    ],
+    "hooks": [
+      "hooks/inject-state.sh",
+      "hooks/guard-edits.sh"
+    ],
+    "runtime": "runtime/loop.py"
+  }
+}

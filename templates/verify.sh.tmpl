@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# verify.sh — verifies train.py output across CV, holdout, and guard.
+# DO NOT MODIFY THIS FILE during the loop. The loop hooks block edits to it.
+# It is the source of truth for metric.
+#
+# Output format: each metric on its own line, exact format:
+#   METRIC <name>=<float>
+# Standard metrics:
+#   METRIC cv=<float>           — primary cross-validation score (the optimization target)
+#   METRIC cv_holdout=<float>   — held-out split (loop never optimizes against this; leakage detector)
+#   METRIC guard_pass=<0.0|1.0> — sanity tests (if 0.0, iter is auto-reverted)
+
+set -e
+
+# 1. Run train.py to produce predictions and the CV score
+#    train.py is expected to:
+#      - Load data from data/train.csv (or whatever your competition uses)
+#      - Run K-fold CV using cv.py / cv_strategy.py logic
+#      - Print "METRIC cv=<float>" itself, OR write a CV score file that this script reads
+#      - Write submission.csv for the test set
+python3 train.py
+
+# 2. Holdout score
+#    Use a held-out slice that the loop never optimizes for. Implement this in cv.py.
+#    If you don't have one yet, leave it as 0.0 and the loop will skip the holdout sanity check.
+if [ -f cv.py ]; then
+    HOLDOUT="$(python3 -c 'from cv import holdout_score; print(f"{holdout_score():.5f}")' 2>/dev/null || echo "0.0")"
+    echo "METRIC cv_holdout=$HOLDOUT"
+fi
+
+# 3. Guard: existing tests must still pass (sanity check)
+#    Treat 0.0 as failure. Customize the guard to your needs.
+if [ -d tests ] && command -v pytest >/dev/null 2>&1; then
+    if pytest tests/ -q > /dev/null 2>&1; then
+        echo "METRIC guard_pass=1.0"
+    else
+        echo "METRIC guard_pass=0.0"
+    fi
+else
+    echo "METRIC guard_pass=1.0"  # no tests configured → pass by default
+fi
