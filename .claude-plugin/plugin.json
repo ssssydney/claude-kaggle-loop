@@ -12,6 +12,7 @@
   },
   "components": {
     "skills": [
+      "skills/kaggle-loop",
       "skills/kaggle-autoloop",
       "skills/autoresearch-loop",
       "skills/kaggle-ops",

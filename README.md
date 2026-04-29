@@ -31,24 +31,42 @@ A plugin for [Claude Code](https://claude.com/claude-code) that runs a self-iter
 - Git
 - `jq` recommended (for richer hook context)
 
-## Quick start
+## Quick start (one-line install)
+
+You install **one file**. Claude Code does the rest — it clones the repo, runs the install script, and starts the loop.
 
 ```bash
-git clone https://github.com/ssssydney/claude-kaggle-loop ~/claude-kaggle-loop
-cd ~/claude-kaggle-loop
-./install.sh
+mkdir -p ~/.claude/skills/kaggle-loop && \
+  curl -fsSL https://raw.githubusercontent.com/ssssydney/claude-kaggle-loop/main/skills/kaggle-loop/SKILL.md \
+  -o ~/.claude/skills/kaggle-loop/SKILL.md
 ```
 
-Then in any new directory you want to use as a Kaggle workspace:
+Then, in any directory you want to use as a Kaggle workspace:
 
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...
 mkdir my-comp && cd my-comp
 claude
-> /kaggle-autoloop https://www.kaggle.com/competitions/titanic
+> /kaggle-loop https://www.kaggle.com/competitions/titanic
 ```
 
-The skill takes over: downloads data, asks once for any seed knowledge ("target encoding works well on this comp", "watch out for date column timezone", etc.), runs a baseline, kicks off the loop. From here on you can close Claude Code and the loop continues in the background.
+That's it. The bootstrap skill:
+
+1. Detects the rest of the plugin isn't installed yet → `git clone` + `install.sh` to `~/.claude/plugins/claude-kaggle-loop/`
+2. Asks once for seed knowledge ("target encoding works well on this comp", "watch out for date column timezone")
+3. Downloads competition data, fills metadata, customizes verify.sh for the detected CV strategy
+4. Runs a baseline, then kicks off `runtime/loop.py` in the background
+
+From here on you can close Claude Code; the loop runs unattended.
+
+### Manual install (if you prefer)
+
+```bash
+git clone https://github.com/ssssydney/claude-kaggle-loop ~/claude-kaggle-loop
+cd ~/claude-kaggle-loop && ./install.sh
+# Then in any kaggle workspace:
+> /kaggle-autoloop https://www.kaggle.com/competitions/titanic
+```
 
 ```bash
 # Hours later, check progress
